@@ -151,9 +151,9 @@ export class TextElement extends Renderable {
    * Reproduces raphael's vertical centring: measure the text block, then shift the first line so
    * the block centre sits on the requested `y`.
    *
-   * @param fontSize Font size in pixels.
-   * @param lineHeight Distance between two lines in pixels.
-   * @param y Requested vertical centre of the text block.
+   * @param fontSize - Font size in pixels.
+   * @param lineHeight - Distance between two lines in pixels.
+   * @param y - Requested vertical centre of the text block.
    * @returns Vertical offset applied to the first line.
    */
   private computeFirstLineShift(fontSize: number, lineHeight: number, y: number): number {

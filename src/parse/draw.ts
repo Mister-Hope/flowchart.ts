@@ -97,8 +97,8 @@ interface BuildTask {
  * The walk uses an explicit stack so deep chains cannot overflow the call stack, and it expands
  * every parsed symbol at most once so cyclic definitions (`c1(yes)->c2`, `c2(no)->c1`) terminate.
  *
- * @param context Diagram plus parsed chart and display-symbol cache.
- * @param start Parsed start symbol.
+ * @param context - Diagram plus parsed chart and display-symbol cache.
+ * @param start - Parsed start symbol.
  * @returns The display symbol for `start`.
  */
 const constructChart = (context: BuildContext, start: SymbolOptions): FlowChartSymbol => {
@@ -130,9 +130,9 @@ const constructChart = (context: BuildContext, start: SymbolOptions): FlowChartS
 /**
  * Builds the symbol tree of a parsed chart and renders the diagram.
  *
- * @param chart Parsed chart.
- * @param diagram Diagram to render into.
- * @param start Parsed start symbol (later branches are discovered from it).
+ * @param chart - Parsed chart.
+ * @param diagram - Diagram to render into.
+ * @param start - Parsed start symbol (later branches are discovered from it).
  */
 export const renderDiagram = (chart: Chart, diagram: FlowChart, start: SymbolOptions): void => {
   const context: BuildContext = { chart, diagram, displaySymbols: {} };

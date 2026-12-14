@@ -34,10 +34,10 @@ const FALLBACK_DIRECTIONS: Directions = ["right", "bottom", "top"];
 /**
  * Resolves the per-path directions, mirroring the defaults of the original renderer.
  *
- * @param direction1 Explicit direction for the first path.
- * @param direction2 Explicit direction for the second path.
- * @param direction3 Explicit direction for the third path.
- * @param hasAllPaths Whether all three paths are connected.
+ * @param direction1 - Explicit direction for the first path.
+ * @param direction2 - Explicit direction for the second path.
+ * @param direction3 - Explicit direction for the third path.
+ * @param hasAllPaths - Whether all three paths are connected.
  * @returns The resolved directions for the three paths.
  */
 const resolveDirections = (
@@ -97,12 +97,16 @@ export class Parallel extends FlowChartSymbol {
     const direction3 = options.direction_path3 ?? null;
     const hasAllPaths = options.path1 != null && options.path2 != null && options.path3 != null;
 
-    [this.path1_direction, this.path2_direction, this.path3_direction] = resolveDirections(
+    const [path1Direction, path2Direction, path3Direction] = resolveDirections(
       direction1,
       direction2,
       direction3,
       hasAllPaths,
     );
+
+    this.path1_direction = path1Direction;
+    this.path2_direction = path2Direction;
+    this.path3_direction = path3Direction;
 
     this.initialize();
   }

@@ -11,9 +11,9 @@ type NumericOption = "line-length" | "line-width" | "scale" | "text-margin";
 /**
  * Fails with a clear message for a non-finite or out-of-range numeric draw option.
  *
- * @param options Parsed draw options.
- * @param name Option to validate.
- * @param allowZero Whether zero is a valid value.
+ * @param options - Parsed draw options.
+ * @param name - Option to validate.
+ * @param allowZero - Whether zero is a valid value.
  */
 const assertNumberOption = (
   options: ParsedDrawOptions,
@@ -73,7 +73,7 @@ class FlowChart {
   /**
    * Registers a symbol and binds the handler that links it to the next symbol(s).
    *
-   * @param symbol Symbol to register.
+   * @param symbol - Symbol to register.
    * @returns The registered symbol.
    */
   handle(symbol: FlowChartSymbol): FlowChartSymbol {

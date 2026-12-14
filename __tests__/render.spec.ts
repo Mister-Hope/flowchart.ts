@@ -173,6 +173,7 @@ describe("draw: links, callbacks and labels", () => {
     byId("stt")?.dispatchEvent(new Event("click"));
 
     expect(handler).toHaveBeenCalledTimes(1);
+
     delete (globalThis as Record<string, unknown>).flowchartClick;
   });
 

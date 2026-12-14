@@ -84,6 +84,7 @@ describe("render primitives: PathElement", () => {
     expect(path.node.getAttribute("marker-start")).toContain("url(#");
 
     path.setAttr("arrow-end", "none");
+
     expect(path.node.hasAttribute("marker-end")).toBe(false);
   });
 
@@ -129,9 +130,11 @@ describe("render primitives: PathElement", () => {
     const path = createPath([], {});
 
     path.setAttr("arrow-end", "classic-narrow-short");
+
     expect(path.node.getAttribute("marker-end")).toContain("url(#");
 
     path.setAttr("arrow-end", "classic-bogus");
+
     expect(path.node.getAttribute("marker-end")).toContain("url(#");
   });
 
@@ -172,9 +175,11 @@ describe("render primitives: Renderable links", () => {
     expect(rect.domNode.getAttribute("rel")).toBe("noopener noreferrer");
 
     rect.setAttr("href", "https://example.com/2");
+
     expect(rect.domNode.getAttribute("href")).toBe("https://example.com/2");
 
     rect.setAttr("target", "_self");
+
     expect(rect.domNode.getAttribute("target")).toBe("_self");
     expect(rect.domNode.hasAttribute("rel")).toBe(false);
   });
@@ -185,9 +190,11 @@ describe("render primitives: Renderable links", () => {
     const scheme = "javascript";
 
     rect.setAttr("href", `${scheme}:alert(1)`);
+
     expect(rect.domNode.tagName.toLowerCase()).toBe("rect");
 
     rect.setAttr("href", "https://example.com");
+
     expect(rect.domNode.tagName.toLowerCase()).toBe("rect");
   });
 
@@ -201,6 +208,7 @@ describe("render primitives: Renderable links", () => {
 
     document.body.append(node);
     rect.remove();
+
     expect(node.isConnected).toBe(false);
   });
 });
@@ -226,9 +234,11 @@ describe("render primitives: SetElement", () => {
     const set = new SetElement(document);
 
     set.transform("t7,9");
+
     expect(set.getBBox()).toStrictEqual({ x: 7, y: 9, width: 0, height: 0 });
 
     set.transform("scale(2)");
+
     expect(set.node.getAttribute("transform")).toBe("translate(7,9)");
   });
 });

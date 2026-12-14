@@ -40,7 +40,7 @@ const elementSnapshot = (element: Element): Record<string, unknown> => {
  *
  * This is a regression net for the layout engine: attribute values encode the computed geometry.
  *
- * @param fixture DSL and draw options to render.
+ * @param fixture - DSL and draw options to render.
  * @returns The normalised chart snapshot.
  */
 const snapshotChart = (fixture: ChartFixture): unknown => {

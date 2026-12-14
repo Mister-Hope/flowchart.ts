@@ -40,8 +40,8 @@ export const textLineHeight = (fontSize: number): number => fontSize * 1.2;
 /**
  * Height of a text block rendered by the browser for the given font size and line count.
  *
- * @param lineCount Number of text lines.
- * @param fontSize Font size in pixels.
+ * @param lineCount - Number of text lines.
+ * @param fontSize - Font size in pixels.
  * @returns The estimated height in pixels.
  */
 export const estimateTextHeight = (lineCount: number, fontSize: number): number =>

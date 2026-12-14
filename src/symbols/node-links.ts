@@ -11,8 +11,8 @@ const CALLBACK_NAME_PATTERN = /^[A-Za-z_$][\w$]*$/u;
  * Only functions are returned; the global fallback is limited to identifier-like names so a DSL
  * author cannot reach arbitrary properties.
  *
- * @param chart Chart providing the `callbacks` option.
- * @param functionName Callback name from the DSL.
+ * @param chart - Chart providing the `callbacks` option.
+ * @param functionName - Callback name from the DSL.
  * @returns The click handler, or `null` when it does not resolve to a function.
  */
 const resolveClickHandler = (chart: FlowChart, functionName: string): ClickCallback | null => {
@@ -30,10 +30,10 @@ const resolveClickHandler = (chart: FlowChart, functionName: string): ClickCallb
 /**
  * Binds the `options.function` click callback to a rendered element.
  *
- * @param chart Chart providing the `callbacks` option.
- * @param element Element that should react to clicks.
- * @param options Parsed symbol options containing the callback name.
- * @param functionName Resolved callback name from `options.function`.
+ * @param chart - Chart providing the `callbacks` option.
+ * @param element - Element that should react to clicks.
+ * @param options - Parsed symbol options containing the callback name.
+ * @param functionName - Resolved callback name from `options.function`.
  * @returns Whether a click handler was bound.
  */
 const bindClick = (
@@ -63,8 +63,8 @@ const bindClick = (
  * Unsafe links are dropped at render time as a second line of defense (the parser already validates
  * DSL input).
  *
- * @param element Element receiving the link.
- * @param options Symbol options parsed from the flowchart.
+ * @param element - Element receiving the link.
+ * @param options - Symbol options parsed from the flowchart.
  */
 export const applyNodeLink = (element: Renderable, options: Partial<SymbolOptions>): void => {
   const link = options.link == null ? null : toSafeLink(options.link);
@@ -83,9 +83,9 @@ export const applyNodeLink = (element: Renderable, options: Partial<SymbolOption
 /**
  * Binds the configured click callback and pointer cursor to a rendered element.
  *
- * @param chart Chart providing the `callbacks` option.
- * @param element Element receiving the callback.
- * @param options Symbol options parsed from the flowchart.
+ * @param chart - Chart providing the `callbacks` option.
+ * @param element - Element receiving the callback.
+ * @param options - Symbol options parsed from the flowchart.
  */
 export const applyNodeCallback = (
   chart: FlowChart,

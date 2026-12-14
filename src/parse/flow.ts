@@ -20,7 +20,7 @@ const BARE_BRANCH_NAMES = new Set<string>([
 /**
  * Splits the branch specifier of a flow fragment into a branch name and an optional direction.
  *
- * @param flowSymbol Flow fragment such as `cond(yes, right)`.
+ * @param flowSymbol - Flow fragment such as `cond(yes, right)`.
  * @returns The branch name (defaults to `next`) and the requested direction.
  */
 const splitBranch = (flowSymbol: string): { next: string; direction: Direction | null } => {
@@ -138,8 +138,8 @@ const setAnnotation = (symbol: SymbolOptions, next: string, annotation: string):
  * Applies a DSL flow line such as `st->op->cond` (with optional branch specifiers and annotations)
  * to the parsed chart.
  *
- * @param source Flow line.
- * @param chart Chart being built.
+ * @param source - Flow line.
+ * @param chart - Chart being built.
  */
 export const applyFlowLine = (source: string, chart: Chart): void => {
   let annotation: string | null = getAnnotation(source);

@@ -76,9 +76,9 @@ const shortenEnd = (segment: PathSegment, previous: PathSegment, distance: numbe
  * Cuts the arrow-trim distance off the start / end of the path, the same way raphael does when it
  * attaches a marker, so the arrow tip lands exactly on the original end point.
  *
- * @param segments Path commands to trim.
- * @param startTrim Distance to cut off the start of the path.
- * @param endTrim Distance to cut off the end of the path.
+ * @param segments - Path commands to trim.
+ * @param startTrim - Distance to cut off the start of the path.
+ * @param endTrim - Distance to cut off the end of the path.
  * @returns The trimmed path commands.
  */
 const trimPath = (segments: PathSegment[], startTrim: number, endTrim: number): PathSegment[] => {

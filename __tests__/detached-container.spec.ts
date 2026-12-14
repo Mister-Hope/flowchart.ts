@@ -93,6 +93,7 @@ describe("layout: detached containers", () => {
 
       // Appending the container later must not change the already measured layout.
       document.body.append(detached);
+
       expect(startWidth(detached)).toBe("62");
     } finally {
       restore();

@@ -35,7 +35,7 @@ export class SetElement {
   /**
    * Only translation is used by the chart layout (`t<x>,<y>`, including raphael's `$t` typo).
    *
-   * @param transformString SVG transform string produced by the chart layout.
+   * @param transformString - SVG transform string produced by the chart layout.
    * @returns This set, for chaining.
    */
   transform(transformString: string): this {

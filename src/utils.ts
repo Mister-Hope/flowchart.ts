@@ -4,7 +4,7 @@ const LEADING_NUMBER_REGEXP = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/iu;
 /**
  * Parses the leading number of a string, so CSS lengths such as `14px` become `14`.
  *
- * @param value Text to parse.
+ * @param value - Text to parse.
  * @returns The leading number, or `NaN` when the text does not start with a number.
  */
 const parseLeadingNumber = (value: string): number => {
@@ -16,8 +16,8 @@ const parseLeadingNumber = (value: string): number => {
 /**
  * Parses a numeric attribute value.
  *
- * @param value Raw attribute value (numbers or CSS lengths such as `14px`).
- * @param fallback Value returned when the input cannot be parsed as a finite number.
+ * @param value - Raw attribute value (numbers or CSS lengths such as `14px`).
+ * @param fallback - Value returned when the input cannot be parsed as a finite number.
  * @returns The parsed number, or `fallback`.
  */
 export const toNumber = (value: unknown, fallback = 0): number => {
@@ -35,7 +35,7 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
 /**
  * Deep-copies arrays and plain objects; every other value is returned as-is.
  *
- * @param value Value to copy.
+ * @param value - Value to copy.
  * @returns The copied value.
  */
 const cloneValue = (value: unknown): unknown => {
@@ -56,7 +56,7 @@ const cloneValue = (value: unknown): unknown => {
  * Recursively merges plain objects without mutating any of the sources. Later sources win; arrays
  * are copied (not merged).
  *
- * @param sources Objects to merge, in priority order.
+ * @param sources - Objects to merge, in priority order.
  * @returns The merged object.
  */
 export const deepAssign = <T extends object>(...sources: (Partial<T> | undefined)[]): T => {
@@ -81,7 +81,7 @@ export const deepAssign = <T extends object>(...sources: (Partial<T> | undefined
 /**
  * Unicode code point of one iterated character, including surrogate pairs.
  *
- * @param character A single character produced by `for...of` over a string.
+ * @param character - A single character produced by `for...of` over a string.
  * @returns The code point value.
  */
 export const codePointOf = (character: string): number => Number(character.codePointAt(0));

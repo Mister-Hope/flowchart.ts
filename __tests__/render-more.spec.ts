@@ -139,9 +139,11 @@ describe("render: options and lifecycle", () => {
     const chart = render("st=>start: Start\ne=>end: End\nst->e");
 
     chart.clean();
+
     expect(document.querySelector("svg")).toBeNull();
 
     chart.draw(document.querySelector<HTMLElement>("#chart")!);
+
     expect(document.querySelector("svg")).not.toBeNull();
   });
 
@@ -185,6 +187,7 @@ describe("render: nodes, links and callbacks", () => {
     byId("st")?.dispatchEvent(new Event("click"));
 
     expect(handler).toHaveBeenCalledTimes(1);
+
     delete (globalThis as Record<string, unknown>).shapeClick;
   });
 

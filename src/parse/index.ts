@@ -12,7 +12,7 @@ export type { Chart } from "./types.js";
 /**
  * Parses a flowchart DSL string.
  *
- * @param input DSL text.
+ * @param input - DSL text.
  * @returns The parsed chart, which can be drawn with `chart.draw(container, options)`.
  */
 export const parse = (input = ""): Chart => {
