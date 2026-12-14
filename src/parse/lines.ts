@@ -3,7 +3,7 @@
  * backslash keeps the following newline inside the line, and continuation lines without `->`, `=>`
  * or `@>` are merged into the previous line.
  *
- * @param input Raw DSL input.
+ * @param input - Raw DSL input.
  * @returns Trimmed DSL lines in definition order.
  */
 export const getLines = (input: string): string[] => {

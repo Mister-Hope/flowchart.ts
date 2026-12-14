@@ -160,8 +160,8 @@ const contextSuffix = (context?: string): string =>
  * (including protocol-relative `//host/path`) are allowed. Control characters are stripped before
  * checking so obfuscated schemes such as `java\nscript:` are rejected.
  *
- * @param raw Raw link from the DSL.
- * @param context Node key used in the error message.
+ * @param raw - Raw link from the DSL.
+ * @param context - Node key used in the error message.
  * @returns The normalized link, or `null` when the link is empty.
  * @throws {FlowchartSecurityError} When the link contains an unsafe protocol.
  */
@@ -192,8 +192,8 @@ export const validateLink = (raw: string, context?: string): string | null => {
 /**
  * Validates a link target (`_blank`, `blank`, named browsing context, ...).
  *
- * @param raw Raw target from the DSL.
- * @param context Node key used in the error message.
+ * @param raw - Raw target from the DSL.
+ * @param context - Node key used in the error message.
  * @returns The normalized target, or `null` when no target is configured.
  * @throws {FlowchartSecurityError} When the target contains unsupported characters.
  */
@@ -218,7 +218,7 @@ export const validateTarget = (raw: string, context?: string): string | null => 
 /**
  * Runtime counterpart of {@link validateLink}: never throws, returns `null` for unsafe values.
  *
- * @param raw Raw link.
+ * @param raw - Raw link.
  * @returns The normalized link, or `null` when it is empty or unsafe.
  */
 export const toSafeLink = (raw: string): string | null => {
@@ -232,7 +232,7 @@ export const toSafeLink = (raw: string): string | null => {
 /**
  * Runtime counterpart of {@link validateTarget}: never throws.
  *
- * @param raw Raw target.
+ * @param raw - Raw target.
  * @returns The normalized target, or `null` when it is empty or unsafe.
  */
 export const toSafeTarget = (raw: string): string | null => {
@@ -290,7 +290,7 @@ const validateStyleValue = (name: string, value: unknown): string | number => {
  * Unsafe attribute names (event handlers, URLs, structure, SMIL, ...) throw; unknown attributes are
  * ignored so existing benign extensions do not fail rendering.
  *
- * @param style Parsed JSON value from a `@>` line.
+ * @param style - Parsed JSON value from a `@>` line.
  * @returns A new object containing only safe attributes.
  * @throws {FlowchartSecurityError} When the style is not an object or contains unsafe values.
  */
@@ -318,7 +318,7 @@ export const sanitizeLineStyle = (style: unknown): LineStyle => {
 /**
  * Whether a node key can be used as a DOM id without breaking selectors or clobbering globals.
  *
- * @param key Node key.
+ * @param key - Node key.
  * @returns Whether the key is safe as an id.
  */
 export const isSafeDomId = (key: string): boolean =>

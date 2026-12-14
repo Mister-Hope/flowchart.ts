@@ -29,7 +29,7 @@ const render = (options: DrawOptions): Chart => {
 /**
  * Right-most x coordinate covered by the rendered nodes and connection lines.
  *
- * @param chart Rendered chart.
+ * @param chart - Rendered chart.
  * @returns The right edge, in user units.
  */
 const contentRightEdge = (chart: Chart): number => {

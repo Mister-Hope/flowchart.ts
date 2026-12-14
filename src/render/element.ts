@@ -24,7 +24,7 @@ export abstract class Renderable {
   /**
    * Reads back an attribute value that was set through {@link setAttr}.
    *
-   * @param name Attribute name.
+   * @param name - Attribute name.
    * @returns The stored value, or `undefined` when it was never set.
    */
   getAttr(name: string): AttributeValue | undefined {
@@ -34,8 +34,8 @@ export abstract class Renderable {
   /**
    * Sets a single attribute.
    *
-   * @param name Attribute name.
-   * @param value Attribute value.
+   * @param name - Attribute name.
+   * @param value - Attribute value.
    * @returns This element, for chaining.
    */
   setAttr(name: string, value: AttributeValue): this {
@@ -48,7 +48,7 @@ export abstract class Renderable {
   /**
    * Sets multiple attributes at once. Prefer {@link setAttr} for a single attribute.
    *
-   * @param attributes Attribute name/value pairs.
+   * @param attributes - Attribute name/value pairs.
    * @returns This element, for chaining.
    */
   setAttrs(attributes: Record<string, AttributeValue>): this {
@@ -71,8 +71,8 @@ export abstract class Renderable {
    * Applies one attribute to the DOM. Subclasses override this for attributes that need special
    * handling (text layout, paths, markers, ...).
    *
-   * @param name Attribute name.
-   * @param value Attribute value.
+   * @param name - Attribute name.
+   * @param value - Attribute value.
    */
   protected applyAttr(name: string, value: AttributeValue): void {
     const normalizedName = name.toLowerCase();
@@ -120,8 +120,8 @@ export abstract class Renderable {
   /**
    * Wrap the element in an `<a>` element so links keep working in SVG.
    *
-   * @param href Link target.
-   * @param target Optional link target attribute (`_blank`, ...).
+   * @param href - Link target.
+   * @param target - Optional link target attribute (`_blank`, ...).
    */
   protected applyLink(href: string, target?: string | null): void {
     const safeHref = toSafeLink(href);

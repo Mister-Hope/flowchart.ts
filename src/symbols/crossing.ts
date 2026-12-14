@@ -9,10 +9,10 @@ interface PathLocation {
 /**
  * Bends the segment at `index` around an intersection with another path, if they cross.
  *
- * @param line Line element whose path is being modified.
- * @param location Path and segment index being checked.
- * @param other Previously drawn path and segment index to check against.
- * @param lineWidth Stroke width used for the bend size.
+ * @param line - Line element whose path is being modified.
+ * @param location - Path and segment index being checked.
+ * @param other - Previously drawn path and segment index to check against.
+ * @param lineWidth - Stroke width used for the bend size.
  * @returns Whether a bend was inserted.
  */
 const bendCrossing = (
@@ -89,9 +89,9 @@ const bendCrossing = (
 /**
  * Curves lines around previously drawn lines they cross (hop-over effect).
  *
- * @param line Line being drawn.
- * @param otherLines Lines that were already drawn.
- * @param lineWidth Stroke width used for the bend size.
+ * @param line - Line being drawn.
+ * @param otherLines - Lines that were already drawn.
+ * @param lineWidth - Stroke width used for the bend size.
  */
 export const adjustCrossingLines = (
   line: PathElement,

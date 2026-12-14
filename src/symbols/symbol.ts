@@ -146,7 +146,7 @@ export class FlowChartSymbol {
   /**
    * Applies the text id, class, font, link, click handler and wrapping.
    *
-   * @param options Symbol options parsed from the flowchart.
+   * @param options - Symbol options parsed from the flowchart.
    */
   private setupText(options: SymbolOptions): void {
     this.applyNodeId(this.text.node, `${this.key}t`);
@@ -187,7 +187,7 @@ export class FlowChartSymbol {
   /**
    * Applies the configured fill/stroke/line-width and CSS class to a node shape.
    *
-   * @param symbol Shape element.
+   * @param symbol - Shape element.
    */
   protected styleShape(symbol: Renderable): void {
     symbol.setAttrs({
@@ -202,7 +202,7 @@ export class FlowChartSymbol {
   /**
    * Adds a finished shape before the text, centres the text and measures the node.
    *
-   * @param symbol Shape element.
+   * @param symbol - Shape element.
    */
   protected finishShape(symbol: Renderable): void {
     this.group.push(symbol);
@@ -214,9 +214,9 @@ export class FlowChartSymbol {
   /**
    * Creates the custom path shape of condition / inputoutput nodes.
    *
-   * @param start Path start point.
-   * @param points Path points.
-   * @param options Symbol options parsed from the flowchart.
+   * @param start - Path start point.
+   * @param points - Path points.
+   * @param options - Symbol options parsed from the flowchart.
    * @returns The created shape.
    */
   protected createPathShape(
@@ -239,8 +239,8 @@ export class FlowChartSymbol {
   /**
    * Creates the shape element around the already-set-up text.
    *
-   * @param symbol Shape element the text is placed in.
-   * @param options Symbol options parsed from the flowchart.
+   * @param symbol - Shape element the text is placed in.
+   * @param options - Symbol options parsed from the flowchart.
    */
   private setupSymbol(symbol: PathElement | RectElement, options: Partial<SymbolOptions>): void {
     symbol.node.setAttribute("class", this.getAttr("class"));
@@ -276,8 +276,8 @@ export class FlowChartSymbol {
    *
    * The paper's suffix keeps node ids unique when several charts on the same page share keys.
    *
-   * @param node Element receiving the id.
-   * @param id Base id: the node key, or `${key}t` for its label.
+   * @param node - Element receiving the id.
+   * @param id - Base id: the node key, or `${key}t` for its label.
    */
   private applyNodeId(node: SVGElement, id: string): void {
     const suffixed = `${id}${this.chart.paper.idSuffix}`;
@@ -288,7 +288,7 @@ export class FlowChartSymbol {
   /**
    * Applies configured font attributes to an element.
    *
-   * @param element Element receiving the font attributes.
+   * @param element - Element receiving the font attributes.
    */
   protected applyFont(element: Renderable): void {
     const font = this.getAttr("font");
@@ -303,7 +303,7 @@ export class FlowChartSymbol {
   /**
    * Gets the attribute based on FlowState, Symbol Name and default, first found wins.
    *
-   * @param attName Attribute name.
+   * @param attName - Attribute name.
    * @returns The attribute value, or `null` when none is configured.
    */
   getAttr<StyleKey extends GuaranteedStyleKey>(attName: StyleKey): StyleValues[StyleKey];
@@ -387,8 +387,8 @@ export class FlowChartSymbol {
    * direction, the later assignment would overwrite the earlier child and leave that node
    * unpositioned, so the conflict is reported and the earlier branch is dropped.
    *
-   * @param direction One of `top`, `bottom`, `left`, `right`.
-   * @param symbol Child symbol; `undefined` leaves an earlier assignment untouched.
+   * @param direction - One of `top`, `bottom`, `left`, `right`.
+   * @param symbol - Child symbol; `undefined` leaves an earlier assignment untouched.
    */
   protected assignDirectionalSymbol(
     direction: Direction,
@@ -410,7 +410,7 @@ export class FlowChartSymbol {
   /**
    * Gets the child symbol assigned to a layout slot.
    *
-   * @param slot Slot to read.
+   * @param slot - Slot to read.
    * @returns The assigned child, or `null` when the direction is unused.
    */
   private getDirectionalSymbol(slot: DirectionalSlot): FlowChartSymbol | null {
@@ -423,9 +423,9 @@ export class FlowChartSymbol {
    * `globalThis.console` is used because the shared lint config rejects direct `console` calls,
    * while a dropped branch should still be surfaced to the chart author.
    *
-   * @param direction Direction both branches use.
-   * @param existing Branch assigned earlier, which cannot be laid out.
-   * @param symbol Branch assigned later, which takes over the direction.
+   * @param direction - Direction both branches use.
+   * @param existing - Branch assigned earlier, which cannot be laid out.
+   * @param symbol - Branch assigned later, which takes over the direction.
    */
   private warnBranchDirectionConflict(
     direction: Direction,
@@ -445,7 +445,7 @@ export class FlowChartSymbol {
    * Places and renders the `next` chain without recursing, so long flowcharts cannot overflow the
    * call stack. Condition / parallel nodes keep their own recursive layout.
    *
-   * @param start First symbol of the chain.
+   * @param start - First symbol of the chain.
    */
   private static renderChain(start: FlowChartSymbol): void {
     let current: FlowChartSymbol = start;

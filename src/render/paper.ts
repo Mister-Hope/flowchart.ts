@@ -13,7 +13,7 @@ const DEFAULT_HEIGHT = 342;
 /**
  * Formats an explicit outer size as a CSS length.
  *
- * @param value Size in pixels or as an already formatted CSS length.
+ * @param value - Size in pixels or as an already formatted CSS length.
  * @returns The CSS length.
  */
 const toCssLength = (value: number | string): string =>
@@ -27,7 +27,7 @@ const flowchartCanvases = new WeakSet<Element>();
 /**
  * Resolves the draw container.
  *
- * @param container Element or id of the element.
+ * @param container - Element or id of the element.
  * @returns The resolved element.
  */
 const getContainer = (container: string | HTMLElement): HTMLElement => {
@@ -44,7 +44,7 @@ const getContainer = (container: string | HTMLElement): HTMLElement => {
 /**
  * Rejects a container that still holds a chart created by this renderer.
  *
- * @param element Target container.
+ * @param element - Target container.
  */
 const assertEmptyContainer = (element: HTMLElement): void => {
   for (const child of element.children) {
@@ -126,7 +126,7 @@ export class Paper {
   /**
    * Sets the accessible name rendered as the SVG `<title>`.
    *
-   * @param label Accessible name of the chart.
+   * @param label - Accessible name of the chart.
    */
   setTitle(label: string): void {
     this.title.textContent = label;
@@ -139,7 +139,7 @@ export class Paper {
    * gets a numeric suffix (`st-2`, `stt-2`, ...), so `getElementById` and CSS id selectors keep
    * addressing the right chart when several charts share node keys.
    *
-   * @param keys Node keys rendered by this chart.
+   * @param keys - Node keys rendered by this chart.
    * @returns `""` when the ids are free, otherwise `-2`, `-3`, ...
    */
   resolveIdSuffix(keys: string[]): string {
@@ -263,10 +263,10 @@ export class Paper {
    * aspect ratio; CSS lengths such as `"100%"` make the chart responsive by leaving the other
    * dimension at `auto`.
    *
-   * @param width Requested width, in pixels or as a CSS length.
-   * @param height Requested height, in pixels or as a CSS length.
-   * @param contentWidth Width of the viewBox content.
-   * @param contentHeight Height of the viewBox content.
+   * @param width - Requested width, in pixels or as a CSS length.
+   * @param height - Requested height, in pixels or as a CSS length.
+   * @param contentWidth - Width of the viewBox content.
+   * @param contentHeight - Height of the viewBox content.
    */
   setOuterSize(
     width: number | string | undefined,

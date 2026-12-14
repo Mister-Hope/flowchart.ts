@@ -55,6 +55,7 @@ describe("text metrics: environment fallbacks", () => {
     expect(supportsNativeBBox()).toBe(true);
 
     getBBox.mockReturnValue({ x: 0, y: 0, width: Number.NaN, height: 1 } as DOMRect);
+
     expect(measureNativeBBox(text)).toBeNull();
 
     restoreGetBBox();
@@ -75,6 +76,7 @@ describe("text metrics: environment fallbacks", () => {
     getBBox.mockImplementation(() => {
       throw new Error("getBBox failed");
     });
+
     expect(measureNativeBBox(text)).toBeNull();
 
     restoreGetBBox();

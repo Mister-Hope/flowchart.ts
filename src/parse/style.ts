@@ -5,8 +5,8 @@ import type { Chart } from "./types.js";
 /**
  * Applies a DSL line-style line such as `st@>op({"stroke":"red"})` to the parsed chart.
  *
- * @param line Line-style line.
- * @param chart Chart being built.
+ * @param line - Line-style line.
+ * @param chart - Chart being built.
  */
 export const applyStyleLine = (line: string, chart: Chart): void => {
   const lineStyleSymbols = splitStyleFragments(line);

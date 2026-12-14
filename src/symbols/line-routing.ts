@@ -458,9 +458,9 @@ const ROUTE_RULES: RouteRule[] = [
 /**
  * Draws the connection between two symbols using the same routing rules as the original renderer.
  *
- * @param from Symbol the connection leaves.
- * @param to Symbol the connection enters.
- * @param options Label, DSL direction and detour length of the connection.
+ * @param from - Symbol the connection leaves.
+ * @param to - Symbol the connection enters.
+ * @param options - Label, DSL direction and detour length of the connection.
  * @returns The drawn line and its right-most x coordinate, or `null` when the pair is not
  *   connected.
  */

@@ -7,7 +7,7 @@ import type { Chart } from "./types.js";
  *
  * Parentheses inside JSON strings (e.g. `{"font-family":"Arial (Bold)"}`) do not close the object.
  *
- * @param line DSL fragment such as `a({"stroke":"red"})`.
+ * @param line - DSL fragment such as `a({"stroke":"red"})`.
  * @returns The JSON text, or `{}` when the line has no / an unterminated payload.
  */
 export const getStyle = (line: string): string => {
@@ -33,7 +33,7 @@ export const getStyle = (line: string): string => {
 /**
  * Splits a line-style line on `@>` separators, ignoring separators inside JSON strings.
  *
- * @param line Line-style line such as `a@>b({"stroke":"red"})`.
+ * @param line - Line-style line such as `a@>b({"stroke":"red"})`.
  * @returns The symbol fragments in order.
  */
 export const splitStyleFragments = (line: string): string[] => {
@@ -72,8 +72,8 @@ export const splitStyleFragments = (line: string): string[] => {
  * Looks up a symbol by the key used in a flow line. Looks up a symbol by the key used in a flow
  * line.
  *
- * @param line Flow fragment, optionally with a branch specifier.
- * @param chart Parsed chart.
+ * @param line - Flow fragment, optionally with a branch specifier.
+ * @param chart - Parsed chart.
  * @returns The symbol definition, if defined.
  */
 export const getSymbol = (line: string, chart: Chart): SymbolOptions | undefined => {
@@ -88,8 +88,8 @@ export const getSymbol = (line: string, chart: Chart): SymbolOptions | undefined
 /**
  * Looks up a symbol by the key used in a flow line and fails when it is undefined.
  *
- * @param line Flow fragment, optionally with a branch specifier.
- * @param chart Parsed chart.
+ * @param line - Flow fragment, optionally with a branch specifier.
+ * @param chart - Parsed chart.
  * @returns The symbol definition.
  */
 export const requireSymbol = (line: string, chart: Chart): SymbolOptions => {
@@ -103,7 +103,7 @@ export const requireSymbol = (line: string, chart: Chart): SymbolOptions => {
 /**
  * Extracts the annotation of a flow fragment, e.g. `ok` from `cond(yes@ok)`.
  *
- * @param line Flow fragment.
+ * @param line - Flow fragment.
  * @returns The annotation, or an empty string when there is none.
  */
 export const getAnnotation = (line: string): string => {
@@ -252,7 +252,7 @@ const splitFlowstate = (text: string | null): { text: string | null; flowstate: 
 /**
  * Parses a DSL definition line such as `cond=>condition: Ready?`.
  *
- * @param line Definition line.
+ * @param line - Definition line.
  * @returns The symbol definition.
  */
 export const parseDefinition = (line: string): SymbolOptions => {

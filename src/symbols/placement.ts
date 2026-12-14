@@ -3,9 +3,9 @@ import type { FlowChartSymbol } from "./symbol.js";
 /**
  * Moves a horizontally placed child down until it no longer overlaps another symbol.
  *
- * @param symbol Parent symbol.
- * @param child Child symbol to shift.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Parent symbol.
+ * @param child - Child symbol to shift.
+ * @param lineLength - Minimum distance between the symbols.
  */
 const shiftBeside = (symbol: FlowChartSymbol, child: FlowChartSymbol, lineLength: number): void => {
   const shift = (): void => {
@@ -34,8 +34,8 @@ const shiftBeside = (symbol: FlowChartSymbol, child: FlowChartSymbol, lineLength
 /**
  * Positions the `bottom` child below a symbol.
  *
- * @param symbol Parent symbol.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Parent symbol.
+ * @param lineLength - Minimum distance between the symbols.
  */
 export const placeBottom = (symbol: FlowChartSymbol, lineLength: number): void => {
   const bottomSymbol = symbol.bottom_symbol;
@@ -54,8 +54,8 @@ export const placeBottom = (symbol: FlowChartSymbol, lineLength: number): void =
 /**
  * Positions the `top` child above a symbol.
  *
- * @param symbol Parent symbol.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Parent symbol.
+ * @param lineLength - Minimum distance between the symbols.
  */
 export const placeTop = (symbol: FlowChartSymbol, lineLength: number): void => {
   const topSymbol = symbol.top_symbol;
@@ -74,8 +74,8 @@ export const placeTop = (symbol: FlowChartSymbol, lineLength: number): void => {
 /**
  * Positions the `left` child next to a symbol.
  *
- * @param symbol Parent symbol.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Parent symbol.
+ * @param lineLength - Minimum distance between the symbols.
  */
 export const placeLeft = (symbol: FlowChartSymbol, lineLength: number): void => {
   const leftSymbol = symbol.left_symbol;
@@ -97,8 +97,8 @@ export const placeLeft = (symbol: FlowChartSymbol, lineLength: number): void => 
 /**
  * Positions the `right` child next to a symbol.
  *
- * @param symbol Parent symbol.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Parent symbol.
+ * @param lineLength - Minimum distance between the symbols.
  */
 export const placeRight = (symbol: FlowChartSymbol, lineLength: number): void => {
   const rightSymbol = symbol.right_symbol;
@@ -120,10 +120,10 @@ export const placeRight = (symbol: FlowChartSymbol, lineLength: number): void =>
 /**
  * Positions the next symbol beside a symbol (used when the DSL asks for a left/right direction).
  *
- * @param symbol Source symbol.
- * @param next Symbol to position.
- * @param side Side the next symbol should be placed on.
- * @param lineLength Minimum distance between the symbols.
+ * @param symbol - Source symbol.
+ * @param next - Symbol to position.
+ * @param side - Side the next symbol should be placed on.
+ * @param lineLength - Minimum distance between the symbols.
  */
 export const placeBeside = (
   symbol: FlowChartSymbol,
