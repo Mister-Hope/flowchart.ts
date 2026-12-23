@@ -52,7 +52,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/setup@v3
         with:
-          runtime: node@^24.22.1
+          runtime: node@^24.24.0
           require-lockfile: true
 
       - name: Linter test
@@ -95,7 +95,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/setup@v3
         with:
-          runtime: node@^24.22.1
+          runtime: node@^24.24.0
           require-lockfile: true
 
       - name: Config git
