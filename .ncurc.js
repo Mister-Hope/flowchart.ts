@@ -10,4 +10,5 @@ export default {
 
     return 1;
   },
+  target: (name) => (name === "@types/node" ? "minor" : "latest"),
 };
